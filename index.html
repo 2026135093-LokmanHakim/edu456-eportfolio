@@ -590,6 +590,7 @@ const TOOLS = [
   {name:"Netlify", icon:"globe", status:"used", text:"Web publishing of this e-portfolio."},
   {name:"Canva", icon:"layout", status:"planned", text:"Possible use for the flipbook and visual layouts. Not yet confirmed."},
   {name:"Gamma", icon:"layout", status:"planned", text:"Possible use for AI-powered presentations. Not yet confirmed."},
+  {name:"Local AI", icon:"video", status:"used", text:"Runs on my own laptop. Used to make the AI video \"Apa Warna Sekolah Kita?\"."},
   {name:"CapCut", icon:"video", status:"planned", text:"Possible use for editing the AI video. Not yet confirmed."}
 ];
 
@@ -617,10 +618,16 @@ const PROJECTS = [
    notes:`<p>Textbook used as a reference only: Kementerian Pendidikan Malaysia (2020). <i>Pendidikan Seni Visual Tingkatan 5 KSSM</i>, Tajuk 6: Seni Batik. Pustaka Sarjana. No text or images were copied.</p>
      <p>Photos are from Wikimedia Commons and credited on the last page: Desmont4joy, Bahnfrend, Rulwarih, Ahaetulla, Apluswiki, Gunawan Kartapranata and Johann H. Addicks (CC BY-SA 3.0 or 4.0), and EmpAhmadK (CC0). Photos marked Indonesia show techniques, not Malaysian batik. Illustrations are AI-generated (ChatGPT).</p>`,
    media:{type:"PDF / Flipbook", label:"Flipbook viewer", hint:"The flipbook pages will appear here."}}),
-  GENERIC({key:"video", n:"04", cat:"AI Video", title:"AI Video", cardTitle:"AI Video",
-   short:"A video project developed using AI tools for visual generation, editing or storytelling.", art:"play",
-   overview:"This page will present a video project created with AI tools. The theme, story and tools have not been confirmed yet.",
-   media:{type:"Video", label:"Video player", hint:"A video file or link will be embedded here once it is provided."}}),
+  GENERIC({key:"video", n:"04", cat:"AI Video", title:"Apa Warna Sekolah Kita?", cardTitle:"Apa Warna Sekolah Kita?",
+   short:"A 30-second anime-style AI video about how light changes the colours we see.", art:"play", status:"done",
+   video:{src:"assets/video/apa-warna-sekolah-kita.mp4", poster:"assets/video/apa-warna-poster.jpg"},
+   overview:"\"Apa Warna Sekolah Kita?\" (What Colour Is Our School?) is a 30-second anime-style video in Bahasa Melayu. A student sees her school turn from blue to gold as the light changes, then paints that moment: an artist captures the effect of light and colour at one instant.",
+   objectives:["Learning objectives will be added here."],
+   tools:["Local AI (run on my own laptop)"],
+   process:["Chose a simple art idea: the colours we see change when the light changes.","Made the video with local AI, running on my own laptop instead of an online video generator.","Put the shots together into a 30-second story with sound and Bahasa Melayu subtitles."],
+   notes:`<p>This video is AI-generated. It was made with local AI running on the student's own laptop. The characters and the school are fictional.</p>`,
+   reflection:"The student's own reflection will be added here.",
+   media:{type:"Video", label:"Video player", hint:""}}),
   GENERIC({key:"game", n:"05", cat:"Game-Based Learning", title:"CHROMIX: Mix Colours with Your Hands", cardTitle:"CHROMIX",
    short:"A colour-mixing game played with hand movements in front of a webcam. Web version of an ADE415 project.", art:"game", status:"done",
    link:{href:"chromix/", label:"Open CHROMIX", note:"Web version. Needs a camera and a desktop browser. The first load downloads about 47 MB."},
@@ -1140,6 +1147,7 @@ function genericPage(p){
   const fbPages = p.key==="flipbook" ? flipPages() : [];
   const media = fbPages.length ? flipbookHTML(fbPages)
     : p.link ? `<div class="mediabox" style="border-style:solid"><div><span class="badge done">Web version</span><b>${esc(p.link.label)}</b><span>${esc(p.link.note)}</span><p style="margin:16px 0 0"><a class="btn" href="${esc(p.link.href)}" target="_blank" rel="noopener">${esc(p.link.label)}</a></p></div></div>`
+    : p.video ? `<video controls playsinline preload="metadata" poster="${esc(p.video.poster)}" src="${esc(p.video.src)}" aria-label="${esc(p.title)}" style="display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radius);background:#000"></video>`
     : p.embed ? `<div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line,rgba(255,255,255,.14))"><iframe src="${esc(p.embed.src)}" title="${esc(p.title)}" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p style="margin:10px 0 0"><a class="btn" href="${esc(p.embed.src)}" target="_blank" rel="noopener">${esc(p.embed.label)} full screen</a></p>`
     : `<div class="mediabox"><div><span class="badge wip">Work in progress</span><b>${esc(p.media.label)}</b><span>${esc(p.media.hint)}</span></div></div>`;
   return `
@@ -1159,7 +1167,7 @@ function genericPage(p){
       ${panel("Learning Objectives",`<ul class="steps">${p.objectives.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`,"reveal")}
       ${panel("Tools Used",`<div class="chips" style="margin-top:0">${p.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`,"reveal")}
       ${p.notes ? panel("Sources and Credits", p.notes, "reveal")
-        : panel("Status",`<p>This project has not been completed yet, so no results are shown. The page is ready to receive its final ${esc(p.media.type)} content.</p>`,"reveal")}
+        : p.status==="done" ? "" : panel("Status",`<p>This project has not been completed yet, so no results are shown. The page is ready to receive its final ${esc(p.media.type)} content.</p>`,"reveal")}
     </div>
   </div>`;
 }
