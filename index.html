@@ -169,6 +169,71 @@ section.block{padding:96px 0;position:relative}
 /* Project gallery */
 /* project cards: matched to the Netlify version */
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+/* terms page: interactive mind map with glass objects */
+.mmap{position:relative;aspect-ratio:16/10;max-width:1080px;margin:0 auto;--tx:0deg;--ty:0deg;transform:perspective(1100px) rotateX(var(--tx)) rotateY(var(--ty));transition:transform .25s ease-out}
+.mmap>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mmap>svg .tall{display:none}
+.mmap>svg path{fill:none;stroke:var(--c);vector-effect:non-scaling-stroke;stroke-linecap:round;transition:opacity .3s,stroke-width .3s}
+.mmap>svg .wire{stroke-width:1.5;opacity:.28}
+.mmap>svg .beam{stroke-width:3;stroke-dasharray:46 900;filter:drop-shadow(0 0 5px var(--c));animation:mbeam 3.2s linear infinite}
+.mmap>svg .on.wire{opacity:.85;stroke-width:2.5}
+.mmap>svg .on.beam{stroke-width:6;animation-duration:1.4s}
+@keyframes mbeam{from{stroke-dashoffset:520}to{stroke-dashoffset:-460}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#e9d5ff;box-shadow:0 0 8px 2px #a855f7;animation:mtwinkle 3s ease-in-out infinite}
+@keyframes mtwinkle{50%{opacity:.08;scale:.4}}
+.mnode,.mcore{position:absolute;left:var(--x);top:var(--y);width:var(--w);translate:-50% -50%;border:0;background:none;padding:0;cursor:pointer;color:#fff;display:grid;justify-items:center;gap:10px}
+.mnode{animation:mbob 6s ease-in-out infinite;animation-delay:var(--d);transition:scale .35s cubic-bezier(.2,.9,.3,1.5)}
+.mnode img{width:100%;aspect-ratio:1.15;object-fit:contain;filter:saturate(.85) brightness(.85) drop-shadow(0 0 14px rgba(168,85,247,.45));transition:filter .3s}
+.mnode span{font:700 clamp(.64rem,1.3vw,.95rem)/1.25 var(--font-display);padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(13,10,32,.82);text-align:center;transition:border-color .3s,box-shadow .3s}
+.mnode:hover,.mnode:focus-visible{scale:1.08}
+.mnode:hover img,.mnode:focus-visible img,.mnode.seen img{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c) 70%,transparent))}
+.mnode.seen span{border-color:color-mix(in srgb,var(--c) 65%,transparent)}
+.mnode.on{scale:1.2;z-index:2}
+.mnode.on img{filter:brightness(1.18) drop-shadow(0 0 30px var(--c))}
+.mnode.on span{border-color:var(--c);box-shadow:0 0 24px -4px var(--c)}
+@keyframes mbob{33%{transform:translateY(-12px) rotate(-3deg)}66%{transform:translateY(6px) rotate(3deg)}}
+.mcore{aspect-ratio:1;place-items:center;place-content:center}
+.mcore img{width:56%;filter:drop-shadow(0 0 26px rgba(192,132,252,.85));animation:mpulse 3.6s ease-in-out infinite}
+@keyframes mpulse{50%{scale:1.07;filter:drop-shadow(0 0 46px rgba(34,211,238,.9))}}
+.mcore i{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#c084fc;border-bottom-color:#22d3ee;animation:morbit 7s linear infinite}
+.mcore i+i{inset:-9%;border-width:1px;animation-duration:12s;animation-direction:reverse}
+@keyframes morbit{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
+.mdots{position:absolute;bottom:2%;display:flex;gap:7px}
+.mdots b{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .3s,box-shadow .3s}
+.mdots b.lit{background:var(--c);box-shadow:0 0 10px var(--c)}
+.spark{position:absolute;width:7px;height:7px;margin:-3px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);pointer-events:none;animation:mburst .8s ease-out forwards}
+@keyframes mburst{to{transform:translate(var(--dx),var(--dy));opacity:0;scale:.2}}
+.mpop{--c:#a78bfa;position:absolute;left:0;top:0;z-index:5;width:min(320px,88%);padding:18px 20px;border-radius:18px;border:1px solid var(--c);background:rgba(14,11,34,.95);box-shadow:0 18px 50px -12px rgba(0,0,0,.8),0 0 28px -8px var(--c);pointer-events:none;opacity:0;visibility:hidden;scale:.9;transition:opacity .2s,scale .25s cubic-bezier(.2,.9,.3,1.4),visibility .2s}
+.mpop.open{opacity:1;visibility:visible;scale:1}
+.mpop small{font:400 .68rem var(--font-mono);letter-spacing:.2em;color:var(--c)}
+.mpop h2{font:700 1.15rem/1.3 var(--font-display);color:#fff;margin-top:4px}
+.mpop p{margin-top:8px;color:#e2e0f5;font-size:.9rem;line-height:1.6}
+.mpop .use{color:#b8b3de;font-size:.82rem}
+.mall{max-width:880px;margin:34px auto 0}
+.mall summary{list-style:none;display:flex;width:max-content;max-width:100%;margin:0 auto;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-weight:700;cursor:pointer;transition:border-color .25s,box-shadow .25s}
+.mall summary::-webkit-details-marker{display:none}
+.mall summary::after{content:"↓";transition:rotate .3s}
+.mall[open] summary::after{rotate:180deg}
+.mall summary:hover{border-color:#a78bfa;box-shadow:0 0 26px -8px #a855f7}
+.mall ol{list-style:none;margin-top:24px;display:grid;gap:14px}
+.mall li{--c:#a78bfa;display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:center;padding:20px 24px;border-radius:20px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(100deg,color-mix(in srgb,var(--c) 13%,transparent),rgba(255,255,255,.025) 45%);transition:translate .25s,border-color .25s,box-shadow .25s}
+.mall li:hover{translate:6px 0;border-color:var(--c);box-shadow:0 16px 40px -22px var(--c)}
+.mall[open] li{animation:mrow .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d)}
+@keyframes mrow{from{opacity:0;transform:translateY(18px)}}
+.mall li img{width:100%;aspect-ratio:1.15;object-fit:contain;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 60%,transparent));transition:scale .3s}
+.mall li:hover img{scale:1.1}
+.mall h3{display:flex;align-items:baseline;gap:12px;font:700 1.15rem/1.3 var(--font-display);color:#fff}
+.mall h3 small{font:400 .72rem var(--font-mono);letter-spacing:.18em;color:var(--c)}
+.mall p{margin-top:6px;color:#e2e0f5;line-height:1.65}
+.mall .use{margin-top:10px;color:#b8b3de;font-size:.9rem}
+.mall .use b{display:inline-block;margin-right:8px;padding:3px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);font:400 .66rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+@media (max-width:640px){.mall li{grid-template-columns:1fr;justify-items:center;text-align:center;gap:12px}.mall li img{width:88px}.mall h3{justify-content:center}.mall .use b{display:table;margin:0 auto 6px}}
+@media (prefers-reduced-motion:reduce){.mall[open] li{animation:none}}
+@media (prefers-reduced-motion:reduce){.mmap,.mmap *{animation:none!important;transform:none!important}.mmap>svg .beam,.spark{display:none}}
+@media (max-width:640px){.mmap{aspect-ratio:3/4.4}.mnode,.mcore{left:var(--mx);top:var(--my);width:var(--mw)}.mmap>svg .wide{display:none}.mmap>svg .tall{display:inline}}
+/* the 7th card sits centred under CHROMIX */
+@media (min-width:981px){.pgrid>:nth-child(7){grid-column:2}}
+@media (min-width:761px) and (max-width:980px){.pgrid>:nth-child(7){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}}
 .pcard{position:relative;display:flex;flex-direction:column;height:100%;text-decoration:none;color:#fff;border-radius:24px;overflow:hidden;
   background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.016));border:1px solid rgba(255,255,255,.09);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 60px -20px rgba(0,0,0,.6);transition:transform .3s ease-out,box-shadow .3s ease-out}
@@ -652,6 +717,13 @@ const PROJECTS = [
      ["Benefits for Learning", ["Students can study at their own pace and return to a topic when needed.","Students see how assessment works before they start teaching."]]],
    reflection:"The student's own reflection will be added here.",
    media:{type:"Course", label:"Course screenshots / certificate", hint:"Screenshots of the course and any certificate will be added here."}})
+  ,
+  {key:"terms", n:"07", cat:"New Terms", title:"New Terms in Technology", cardTitle:"New Terms in Technology", kind:"terms", terms:[
+    ["Generative AI","AI that creates new content, such as images, music or video, from instructions.","I used it for my portrait, my song and my video."],
+    ["Prompt Engineering","Writing and refining instructions so that an AI gives the intended result.","I wrote a style prompt for my song in Suno."],
+    ["Local AI","AI models that run on your own computer instead of an online service.","My video was made with local AI on my laptop."],
+    ["Computer Vision","Technology that lets a computer understand what a camera sees.","CHROMIX follows my hand movements through a webcam."],
+    ["Game-Based Learning","Learning a skill or idea by playing a game designed for it.","CHROMIX teaches colour mixing through play."]]}
 ];
 const BYKEY = Object.fromEntries(PROJECTS.map(p=>[p.key,p]));
 
@@ -703,6 +775,8 @@ const CARDS = {
             text:"A video project developed using AI tools for visual generation, editing, or storytelling."},
   game:    {label:"Game-Based Learning", title:"CHROMIX", tone:"sky", thumb:"assets/thumbs/english-game.webp",
             text:"A colour-mixing game played with hand movements in front of a webcam. Web version, needs a camera and a desktop browser."},
+  terms:   {label:"Key Vocabulary", title:"5 New Terms in Technology", tone:"violet", thumb:"assets/thumbs/new-terms.webp",
+            text:"Generative AI, Local AI, Computer Vision and more. Five words that powered this portfolio."},
   mooc:    {label:"Online Course", title:"Massive Open Online Course (MOOC)", tone:"pink", thumb:"assets/thumbs/mooc.webp",
             text:"A section presenting a MOOC-style learning experience with educational content, learning outcomes, and digital resources."}
 };
@@ -1153,6 +1227,86 @@ function initFlipbook(pages){
   build();
 }
 
+/* mind map spots: colour, then [x, y, width] in % for wide screens and for phones */
+const MMAP = [
+  ["#c084fc",[15,25,17],[24,14,34]],
+  ["#22d3ee",[50,13,14],[77,19,32]],
+  ["#a78bfa",[85,29,18],[78,70,33]],
+  ["#818cf8",[22,76,18],[22,68,34]],
+  ["#38bdf8",[77,77,17],[50,88,34]]];
+const MORDER = [0,1,3,2,4];   // which term sits in each spot
+const MART = i => `assets/terms/${i}.webp`;
+
+function termsPage(p){
+  const wires = (phone, cx, cy) => MMAP.map(([c,wide,tall],s)=>{ const [x,y] = phone ? tall : wide, dx = x-cx, dy = y-cy;
+    const d = `M${cx} ${cy} C${cx+dx*.1-dy*.35} ${cy+dy*.6} ${cx+dx*.9+dy*.25} ${cy+dy*.35} ${x} ${y}`;
+    return ["wire","beam"].map(k=>`<path class="${phone?"tall":"wide"} ${k}" data-i="${MORDER[s]}" style="--c:${c};animation-delay:-${s*.6}s" d="${d}"/>`).join(""); }).join("");
+  const stars = Array.from({length:34}, (_,i)=>`<span class="star" aria-hidden="true" style="left:${(i*37+7)%100}%;top:${(i*53+11)%100}%;animation-delay:-${(i*.41)%3}s"></span>`).join("");
+  return `
+  <div class="phero reveal">
+    <div class="meta"><span class="eyebrow">${p.n} — ${esc(p.cat)}</span><span class="badge done">Completed</span></div>
+    <h1>${esc(p.title)}</h1>
+  </div>
+  <p style="text-align:center;margin:0 0 18px;font-size:1.05rem;color:#cbd5e1">Hover or tap a glass object to open it. Find all five words that powered this portfolio.</p>
+  <div class="mmap" id="mmap">
+    ${stars}
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${wires(false,50,50)}${wires(true,50,43)}</svg>
+    <button type="button" class="mcore" id="mcore" style="--x:50%;--y:50%;--w:25%;--mx:50%;--my:43%;--mw:42%" aria-label="Show the next term"><i></i><i></i><img src="${MART("five")}" alt=""><span class="mdots" aria-hidden="true">${MMAP.map(()=>"<b></b>").join("")}</span></button>
+    ${MMAP.map(([c,w,t],s)=>{ const i = MORDER[s];
+      return `<button type="button" class="mnode" aria-describedby="mpop" data-i="${i}" aria-pressed="false" style="--c:${c};--d:-${s*1.1}s;--x:${w[0]}%;--y:${w[1]}%;--w:${w[2]}%;--mx:${t[0]}%;--my:${t[1]}%;--mw:${t[2]}%"><img src="${MART(i)}" alt=""><span>${esc(p.terms[i][0])}</span></button>`; }).join("")}
+    <div class="mpop" id="mpop" role="tooltip" aria-live="polite"></div>
+  </div>
+  <details class="mall"><summary>Read all five terms as a list</summary><ol>${p.terms.map(([t,d,u],i)=>`<li style="--c:${MMAP[MORDER.indexOf(i)][0]};--d:${i*.08}s"><img src="${MART(i)}" alt="" loading="lazy"><div><h3><small>0${i+1}</small>${esc(t)}</h3><p>${esc(d)}</p><p class="use"><b>In my portfolio</b>${esc(u)}</p></div></li>`).join("")}</ol></details>`;
+}
+
+function initTermsPage(p){
+  const map = $("#mmap"), pop = $("#mpop"), nodes = $$("#mmap .mnode"), dots = $$("#mmap .mdots b"), seen = [];
+  let cur = -1, last = -1;
+  const burst = (node, c) => {
+    const m = map.getBoundingClientRect(), n = node.querySelector("img").getBoundingClientRect();
+    for(let k = 0; k < 16; k++){
+      const s = document.createElement("span"), a = k/16*Math.PI*2, d = n.width*(.55 + (k%3)*.14);
+      s.className = "spark";
+      s.style.cssText = `--c:${c};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;left:${n.left+n.width/2-m.left}px;top:${n.top+n.height/2-m.top}px`;
+      map.append(s); setTimeout(()=>s.remove(), 850);
+    }
+  };
+  // beside the object when there is room, otherwise above or below it (offset* ignores the tilt and bobbing)
+  const place = node => {
+    const W = map.clientWidth, H = map.clientHeight, cx = node.offsetLeft, cy = node.offsetTop, pw = pop.offsetWidth, ph = pop.offsetHeight;
+    const gap = node.offsetWidth * .6, clamp = (v, max) => Math.max(0, Math.min(v, max));
+    let x = cx <= W/2 ? cx + gap : cx - gap - pw, y = clamp(cy - ph/2, H - ph);
+    if(x < 0 || x + pw > W){ x = clamp(cx - pw/2, W - pw); y = cy < H/2 ? cy + node.offsetHeight*.55 : cy - node.offsetHeight*.55 - ph; }
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+  };
+  const hide = () => { cur = -1; pop.classList.remove("open");
+    nodes.forEach(n => { n.classList.remove("on"); n.setAttribute("aria-pressed",false); });
+    $$("#mmap>svg path").forEach(l => l.classList.remove("on")); };
+  const show = i => {
+    if(i === cur) return;
+    cur = last = i;
+    const [t,def,use] = p.terms[i], node = nodes.find(n => +n.dataset.i === i), c = node.style.getPropertyValue("--c");
+    if(!seen.includes(c)) seen.push(c);
+    nodes.forEach(n => { const on = n === node; n.classList.toggle("on",on); n.setAttribute("aria-pressed",on); if(on) n.classList.add("seen"); });
+    $$("#mmap>svg path").forEach(l => l.classList.toggle("on", +l.dataset.i === i));
+    dots.forEach((d,k) => { d.classList.toggle("lit", k < seen.length); if(seen[k]) d.style.setProperty("--c", seen[k]); });
+    pop.style.setProperty("--c", c);
+    pop.innerHTML = `<small>TERM ${i+1} OF 5${seen.length === 5 ? " · ALL FOUND ★" : ""}</small><h2>${esc(t)}</h2><p>${esc(def)}</p><p class="use"><b>In my portfolio:</b> ${esc(use)}</p>`;
+    place(node); pop.classList.add("open");
+    burst(node, c);
+  };
+  nodes.forEach(n => { const go = () => show(+n.dataset.i); n.addEventListener("click",go); n.addEventListener("focus",go); n.addEventListener("blur",hide);
+    n.addEventListener("pointerenter", e => { if(e.pointerType === "mouse") go(); });
+    n.addEventListener("pointerleave", e => { if(e.pointerType === "mouse") hide(); }); });
+  $("#mcore").addEventListener("click", () => show((last+1) % 5));
+  map.addEventListener("pointerdown", e => { if(!e.target.closest("button")) hide(); });
+  map.addEventListener("keydown", e => { if(e.key === "Escape") hide(); });
+  // the whole map leans toward the mouse
+  map.addEventListener("pointermove", e => { if(e.pointerType !== "mouse") return; const r = map.getBoundingClientRect();
+    map.style.setProperty("--ty", ((e.clientX-r.left)/r.width-.5)*7+"deg"); map.style.setProperty("--tx", (.5-(e.clientY-r.top)/r.height)*7+"deg"); });
+  map.addEventListener("pointerleave", () => { map.style.setProperty("--tx","0deg"); map.style.setProperty("--ty","0deg"); });
+}
+
 function genericPage(p){
   const fbPages = p.key==="flipbook" ? flipPages() : [];
   const media = fbPages.length ? flipbookHTML(fbPages)
@@ -1236,7 +1390,7 @@ function route(){
 
 function showProject(p){
   homeEl.hidden = true; projEl.hidden = false;
-  const body = p.kind==="image" ? imagePage(p) : p.kind==="song" ? songPage(p) : genericPage(p);
+  const body = p.kind==="image" ? imagePage(p) : p.kind==="song" ? songPage(p) : p.kind==="terms" ? termsPage(p) : genericPage(p);
   const idx = PROJECTS.indexOf(p), prev = PROJECTS[idx-1], next = PROJECTS[idx+1];
   projEl.innerHTML = `<div class="wrap ppage">
     <a class="back" href="#projects">&larr; Back to projects</a>
@@ -1248,6 +1402,7 @@ function showProject(p){
   document.title = p.cardTitle + " | EDU456 E-Portfolio";
   lenis ? lenis.scrollTo(0, {immediate:true}) : window.scrollTo(0,0);
   observeReveals(projEl);
+  if(p.kind==="terms") initTermsPage(p);
   if(p.kind==="image") initImagePage();
   if(p.kind==="song") initSongPage();
   if(p.key==="flipbook"){ const fp = flipPages(); if(fp.length) initFlipbook(fp); }
