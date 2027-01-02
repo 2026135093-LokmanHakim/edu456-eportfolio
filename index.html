@@ -1194,15 +1194,16 @@ function stopAudio(){ if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = n
 
 function route(){
   let raw = decodeURIComponent(location.hash.replace(/^#\/?/,""));
-  /* Every page load (opening the link, a remembered ".../#song" address, or a refresh) starts on the
-     homepage at the very top. Hash links only navigate once the page is open. */
-  if(!route.done && raw){
+  /* Project links (".../#video") open that project directly. Any other hash on page load starts on
+     the homepage at the very top. */
+  if(!route.done && raw && !BYKEY[raw]){
     raw = "";
     history.replaceState(null, "", location.pathname + location.search);
   }
   closeMenu();
   stopAudio(); cleanupFlipbook();
   if(BYKEY[raw]){
+    route.done = true;
     showProject(BYKEY[raw]);
     return;
   }
