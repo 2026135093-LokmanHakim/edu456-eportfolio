@@ -638,10 +638,20 @@ const PROJECTS = [
    reflection:"The student's own reflection will be added here.",
    notes:`<p>Requirements: a camera and a desktop browser. The first load downloads about 47 MB, so a stable connection is recommended.</p><p>The code of this game was written with the help of AI.</p>`,
    media:{type:"Game", label:"CHROMIX", hint:"Open the web version from the button on this page."}}),
-  GENERIC({key:"mooc", n:"06", cat:"MOOC", title:"Massive Open Online Course (MOOC)", cardTitle:"Massive Open Online Course (MOOC)",
-   short:"A MOOC-style learning experience with educational content, outcomes and digital resources.", art:"course",
-   overview:"This page will present the MOOC component. It has not yet been decided whether it will be an original course or a completed existing MOOC.",
-   media:{type:"Course", label:"Course link / certificate", hint:"The course link or certificate will appear here once it is provided."}})
+  GENERIC({key:"mooc", n:"06", cat:"MOOC", title:"Alternative Assessment in Art Education", cardTitle:"Massive Open Online Course (MOOC)",
+   short:"A UiTM MOOC course for prospective art teachers about assessing creative work.", art:"course",
+   link:{badge:"UiTM MOOC", href:"https://ufuture.uitm.edu.my/mooc/course_detail.php?course=ADE617", label:"Open the course", note:"UiTM MOOC (ADE617) on UFUTURE."},
+   overview:"UiTM MOOC is a free online course platform on UFUTURE where learners study at their own pace. I chose Alternative Assessment in Art Education (ADE617) because it is designed for prospective art teachers and deals with a real problem in our subject: how to assess creative work fairly.",
+   objectives:["Describe an appropriate assessment plan, monitoring and intervention.","Apply the fundamentals and categories of alternative assessment in creative teaching.","Develop a model, structure and approach for visual arts assessment."],
+   tools:["UFUTURE","UiTM MOOC"],
+   process:["Log in to UFUTURE with a UiTM account.","Open UiTM MOOC and search for ADE617.","Select Join this course.","Open each topic under the learning activities and complete the tasks."],
+   panels:[
+     ["What the Course Covers", ["Assessment, evaluation and measurement in visual art education","Important assessment concepts and values","Definition and categories of alternative assessment","Cognitive, psychomotor and affective taxonomies","Analytic and holistic rubrics, and performance indicators"]],
+     ["Features", ["Fully online with a flexible duration","Beginner level, taught in English","About 22 hours of effort","Instructor: Prof. Ts. Dr. Syamsul Nor Azlan bin Mohamad"]],
+     ["Benefits for Teaching", ["A teacher can learn to build rubrics for artwork, so marks are based on clear criteria and not only on taste.","Portfolios and self-assessment show a pupil's progress over time."]],
+     ["Benefits for Learning", ["Students can study at their own pace and return to a topic when needed.","Students see how assessment works before they start teaching."]]],
+   reflection:"The student's own reflection will be added here.",
+   media:{type:"Course", label:"Course screenshots / certificate", hint:"Screenshots of the course and any certificate will be added here."}})
 ];
 const BYKEY = Object.fromEntries(PROJECTS.map(p=>[p.key,p]));
 
@@ -1146,7 +1156,7 @@ function initFlipbook(pages){
 function genericPage(p){
   const fbPages = p.key==="flipbook" ? flipPages() : [];
   const media = fbPages.length ? flipbookHTML(fbPages)
-    : p.link ? `<div class="mediabox" style="border-style:solid"><div><span class="badge done">Web version</span><b>${esc(p.link.label)}</b><span>${esc(p.link.note)}</span><p style="margin:16px 0 0"><a class="btn" href="${esc(p.link.href)}" target="_blank" rel="noopener">${esc(p.link.label)}</a></p></div></div>`
+    : p.link ? `<div class="mediabox" style="border-style:solid"><div><span class="badge done">${esc(p.link.badge||"Web version")}</span><b>${esc(p.link.label)}</b><span>${esc(p.link.note)}</span><p style="margin:16px 0 0"><a class="btn" href="${esc(p.link.href)}" target="_blank" rel="noopener">${esc(p.link.label)}</a></p></div></div>`
     : p.video ? `<video controls playsinline preload="metadata" poster="${esc(p.video.poster)}" src="${esc(p.video.src)}" aria-label="${esc(p.title)}" style="display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radius);background:#000"></video>`
     : p.embed ? `<div style="position:relative;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line,rgba(255,255,255,.14))"><iframe src="${esc(p.embed.src)}" title="${esc(p.title)}" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p style="margin:10px 0 0"><a class="btn" href="${esc(p.embed.src)}" target="_blank" rel="noopener">${esc(p.embed.label)} full screen</a></p>`
     : `<div class="mediabox"><div><span class="badge wip">Work in progress</span><b>${esc(p.media.label)}</b><span>${esc(p.media.hint)}</span></div></div>`;
@@ -1161,6 +1171,7 @@ function genericPage(p){
       ${fbPages.length ? "" : `<div class="reveal">${media}</div>`}
       ${panel("Project Overview",`<p>${esc(p.overview)}</p>`,"reveal")}
       ${panel("Creative Process",`<ol class="steps">${p.process.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`,"reveal")}
+      ${(p.panels||[]).map(([t,l])=>panel(t,`<ul class="steps">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`,"reveal")).join("")}
       ${panel("Reflection",`<p>${esc(p.reflection)}</p>`,"reveal")}
     </div>
     <div class="stack">
